@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8">
 <title>zGeneziz Emote</title>
-<meta name="zg-version" content="1798121763">
+<meta name="zg-version" content="1798122496">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
 <style>/* Mitr, SIL Open Font License 1.1 */
@@ -6064,7 +6064,7 @@ function wrapMix(f){const a=raw(S.end),b=raw(S.ret);for(const j of FJ){const t=T
 const sample=t=>S.loop&&t>S.end?wrapMix(t-S.end):raw(Math.min(t,S.end));
 
 const swordOn=[()=>$('sr').checked,()=>$('slf').checked];
-let isMob=false,quiet=false,bm='',wide=false,G9=0,curSkin=null;const HK={tick(){},long:()=>0,save(){},side(){},undo(){},render(){},plain(){},snd(){},lane(){},mix:async()=>null,liveMix:()=>null,del(){},mk(){},unmk(){},can:()=>false,step(){},recFig(){},recSkin(){},recSw(){},delHand:()=>false,key(){},fly(){},rb:()=>false,gs:()=>1,gz(){},lead:x=>x,tr:x=>x,trC:x=>x,autoJoin:async()=>{},addFree:async()=>false,far:()=>false,giz:()=>false,szStart:()=>false,szMove:()=>false,szEnd:()=>false,pvts(){},szUI(){},isIm:()=>false,imp:async()=>{},lim:(id,a)=>a,body(){},fmods:()=>[],cutUI:()=>{},cutPiece:()=>false,fadd:false,icon:async()=>'',arm(){},vrows:()=>rows(),gids:id=>id?[id]:rows(),gname:()=>'',gopen:()=>true,gtap(){},unkid(){},lampOn:()=>false,rope:()=>false,rtip:()=>null,dropC(){},addC(){},cp:()=>false,ctr:()=>[],cbase:x=>x,cfam:k=>[k],cidx:()=>0,fk:()=>null,jm:()=>null,csg:()=>'',ik:()=>false,tipG(){},root9:()=>false,r0:()=>null,rp:null,rbake(){},audioCfg:async()=>null};let LH9=0;
+let isMob=false,quiet=false,bm='',wide=false,G9=0,curSkin=null;const HK={tick(){},long:()=>0,save(){},side(){},undo(){},render(){},plain(){},snd(){},lane(){},mix:async()=>null,liveMix:()=>null,del(){},mk(){},unmk(){},can:()=>false,step(){},recFig(){},recSkin(){},recSw(){},delHand:()=>false,key(){},fly(){},rb:()=>false,gs:()=>1,gz(){},lead:x=>x,tr:x=>x,trC:x=>x,fixL(){},autoJoin:async()=>{},addFree:async()=>false,far:()=>false,giz:()=>false,szStart:()=>false,szMove:()=>false,szEnd:()=>false,pvts(){},szUI(){},isIm:()=>false,imp:async()=>{},lim:(id,a)=>a,body(){},fmods:()=>[],cutUI:()=>{},cutPiece:()=>false,fadd:false,icon:async()=>'',arm(){},vrows:()=>rows(),gids:id=>id?[id]:rows(),gname:()=>'',gopen:()=>true,gtap(){},unkid(){},lampOn:()=>false,rope:()=>false,rtip:()=>null,dropC(){},addC(){},cp:()=>false,ctr:()=>[],cbase:x=>x,cfam:k=>[k],cidx:()=>0,fk:()=>null,jm:()=>null,csg:()=>'',ik:()=>false,tipG(){},root9:()=>false,r0:()=>null,rp:null,rbake(){},audioCfg:async()=>null};let LH9=0;
 let AR=16/9,recCam=null;const VS9=()=>AR>1.2?[1920,1080]:AR<.8?[1080,1920]:[1080,1080];
 let vanHide={},figHook=()=>{},figPose=()=>{};
 /* ---------- 3D character ---------- */
@@ -7553,7 +7553,8 @@ $('blkt').onclick=()=>{setMode('')};
 const sdB=HK.side;HK.side=()=>{sdB();bkUI();$('takec').hidden=bm!=='take'};
 
 /* ---------- parts held together: the first one leads, the others go wherever it goes ---------- */
-const bodyTo={h:'head',b:'waist',bb:'back',bt:'back',ra:'ra',rab:'ra',ri:'ra',la:'la',lab:'la',li:'la',rl:'rl',rlb:'rl',rk:'rl',rp:'rl',ll:'ll',llb:'ll',lk:'ll',lp:'ll'},toId=k=>isX(k)?k:bodyTo[k]||'',armOf=k=>/^(ra|la)b?$/.test(k)?k.slice(0,2):'',kidId=k=>armOf(k)||k;
+const bodyTo={h:'head',b:'waist',bb:'back',bt:'back',ra:'ra',rab:'ra',ri:'ra',la:'la',lab:'la',li:'la',rl:'rl',rlb:'rl',rk:'rl',rp:'rl',ll:'ll',llb:'ll',lk:'ll',lp:'ll'},/* a thing of several pieces is held as a whole, whichever piece was clicked */
+topBk=k=>{if(!isBk(k))return k;let i=FJ.findIndex(j=>j.id===k);if(i<0)return k;while(FJ[i].up>=0&&FJ[FJ[i].up].used&&isBk(FJ[FJ[i].up].id))i=FJ[i].up;return FJ[i].id},toId=k=>isX(k)?topBk(k):bodyTo[k]||'',armOf=k=>/^(ra|la)b?$/.test(k)?k.slice(0,2):'',kidId=k=>armOf(k)||topBk(k);
 const nmOf=k=>k===''?'จุดในฉาก':ANC[k]?ANC[k][0]:(FJ.find(j=>j.id===k)||{}).name||'';
 let dep9=0;
 /* the frame a follower lives in, and where a block stands in the room */
@@ -7569,7 +7570,7 @@ HK.arm=v=>{for(const p of['ra','la']){const l=(S.lnk||{})[p];if(!l||l.to===p||l.
 /* everything that follows k, near and far */
 function kids(k){const o=[];for(const id in S.lnk||{})if(S.lnk[id].to===k)o.push({id,n:armOf(id)?nmOf(id):nmOf(id)});for(const c of CHS())for(const[e,q]of isPh(c)?[]:pinsOf(c))if(q.to===k)o.push({c,e,n:(c.m.lb||'โซ่')+(e===c.js.length?' ปลาย':e?' ข้อ '+(e+1):' โคน')});return o}
 const lead0=id=>{let k=id;for(let i=0;i<6&&linked(k)&&isBk(S.lnk[k].to)&&TR[S.lnk[k].to];i++)k=S.lnk[k].to;return k};HK.lead=lead0;
-function linkSel(){const a=[...new Set(selAll().map(k=>isX(k)?k:armOf(k)||k))];if(a.length<2)return;halt();snapT();const v=raw(T),chain=k=>isX(k)&&HK.rope(k),ok=k=>isBk(k)||chain(k)&&!isPh(chOf(k))||armOf(k),fix=a.filter(k=>!isX(k)&&!armOf(k));
+function linkSel(){const a=[...new Set(selAll().map(k=>isX(k)?topBk(k):armOf(k)||k))];if(a.length<2)return;halt();snapT();const v=raw(T),chain=k=>isX(k)&&HK.rope(k),ok=k=>isBk(k)||chain(k)&&!isPh(chOf(k))||armOf(k),fix=a.filter(k=>!isX(k)&&!armOf(k));
  if(a.some(k=>isX(k)&&!ok(k)))return say('ยึดได้เฉพาะบล็อก โซ่แบบอยู่นิ่ง และส่วนของร่างกาย');if(new Set(fix.map(toId)).size>1)return say('ส่วนของร่างกายติดกันอยู่แล้ว เลือกส่วนเดียวพอ');
  const arms=a.filter(k=>armOf(k)),bk=a.filter(isBk),ld=fix[0]||(bk.length||a.some(chain)?arms[0]:0)||arms[0]||bk[0]||a[0],to=toId(ld);if(!ANC[to]&&!TR[to])return;let n=0,bad='';mark();S.lnk={...(S.lnk||{})};
  if(S.lnk[ld]&&a.includes(S.lnk[ld].to))delete S.lnk[ld];const M=pinM(to,v);if(!M)return;const Mi=M.clone().invert();
@@ -7583,7 +7584,7 @@ function loose(k){const l=(S.lnk||{})[k];if(!l)return;const ts=[];if(isBk(k)&&TR
  S.lnk={...S.lnk};delete S.lnk[k]}
 function looseOne(q){if(q.c){const a={...((S.pin||{})[cT(q.c)]||{})};delete a[q.e];rePin(q.c,a)}else loose(q.id)}
 HK.unkid=ids=>{for(const id of ids){kids(id).forEach(looseOne)}for(const id of ids)if(S.lnk&&S.lnk[id]){S.lnk={...S.lnk};delete S.lnk[id]}};
-let kd9=[];function lnkUI(){const a=selAll(),many=a.length>1,k=isX(sel)?sel:toId(sel),L9=many?[]:kids(k),up=!many&&(S.lnk||{})[kidId(sel)];kd9=[...L9,...(up?[{id:kidId(sel),n:'แยกออกจาก '+nmOf(up.to),up:1}]:[])];$('lnkc').hidden=!many&&!kd9.length;$('lnkb').hidden=!many;$('lnkt').textContent=many?'เลือก '+a.length+' ชิ้น':'';$('lnkp').textContent=many?'ขยับพร้อมกันได้เลย หรือกดยึดให้ติดกันตลอด':L9.length?'ชิ้นที่ยึดอยู่จะไปด้วยกัน กดที่ชื่อเพื่อแยกออก':'ชิ้นนี้ยึดกับชิ้นอื่นอยู่';$('lnkl').innerHTML=kd9.map((q,i)=>`<button data-lk="${i}">${esc(q.n)} ✕</button>`).join('')}
+let kd9=[];function lnkUI(){const a=selAll(),many=a.length>1,k=toId(sel),L9=many?[]:kids(k),up=!many&&(S.lnk||{})[kidId(sel)];kd9=[...L9,...(up?[{id:kidId(sel),n:'แยกออกจาก '+nmOf(up.to),up:1}]:[])];$('lnkc').hidden=!many&&!kd9.length;$('lnkb').hidden=!many;$('lnkt').textContent=many?'เลือก '+a.length+' ชิ้น':'';$('lnkp').textContent=many?'ขยับพร้อมกันได้เลย หรือกดยึดให้ติดกันตลอด':L9.length?'ชิ้นที่ยึดอยู่จะไปด้วยกัน กดที่ชื่อเพื่อแยกออก':'ชิ้นนี้ยึดกับชิ้นอื่นอยู่';$('lnkl').innerHTML=kd9.map((q,i)=>`<button data-lk="${i}">${esc(q.n)} ✕</button>`).join('')}
 $('lnkb').onclick=()=>linkSel();$('lnkl').onclick=e=>{const b=e.target.closest('[data-lk]');if(!b)return;halt();mark();const q=kd9[+b.dataset.lk];looseOne(q);shown=raw(T);done();say('แยกออกแล้ว อยู่ที่เดิม')};
 const sdL=HK.side;HK.side=()=>{sdL();lnkUI()};
 /* ---------- the time line in folders ---------- */
@@ -7592,6 +7593,9 @@ const gOf=id=>id==='cm'?'':!isX(id)?'#b':isBk(id)?'#k':id.endsWith('*')||HK.rope
 HK.vrows=()=>{const R=rows(),G=new Map(),out=[];for(const id of R){const g=gOf(id);if(g)(G.get(g)||G.set(g,[]).get(g)).push(id)}vm9=G;if(G.size<2)return R;/* what was added comes first, so that it is in sight */const fa=famAll(),done9=new Set();for(const id of[...R.filter(k=>gOf(k)!=='#b'),...R.filter(k=>gOf(k)==='#b')]){const g=gOf(id),m=G.get(g);if(!g||m.length<2){out.push(id);continue}if(!done9.has(g)){done9.add(g);out.push(g)}if(tlo[g]||!idle&&fa.includes(id))out.push(id)}return out};
 HK.gids=id=>id===''||id===undefined?rows():id[0]==='#'?vm9.get(id)||[]:[id];HK.gname=id=>GN9[id]+' ('+(vm9.get(id)||[]).length+')';HK.gopen=id=>!!tlo[id];
 HK.gtap=id=>{tlo={...tlo,[id]:tlo[id]?0:1};try{localStorage.setItem('zgTlo',JSON.stringify(tlo))}catch(e){}timeline()};
+
+/* links made to an inner piece before: the same link, on the whole thing */
+{const o=()=>{const L9=S&&S.lnk;if(!L9)return;let ch=false;const n={};for(const id in L9){const t=topBk(id),l=L9[id],to=isBk(l.to)?topBk(l.to):l.to;if(t!==id||to!==l.to)ch=true;if(t===to)continue;if(t!==id&&L9[t])continue;n[t]=to===l.to?l:{...l,to}}if(ch)S.lnk=n};HK.fixL=o}
 /* ---------- several models on one person, and taking single pieces out of them ---------- */
 const mods9=()=>(figFiles||[]).filter(f=>f.name[0]!=='@'&&/\.bbmodel$/i.test(f.name)),mName=f=>f.name.split('/').pop().replace(/\.bbmodel$/i,''),mShow=f=>mName(f).replace(/^\+\d+ /,'');
 HK.fmods=()=>mods9().map(mShow);
@@ -7660,7 +7664,7 @@ async function impMove(){const{r,H,clip,t0}=im9,c=r.clips[clip];if(isMob)return 
  for(const id of['h','b','bb','bt','ra','rab','la','lab','rk','rp','lk','lp']){const q=F.map(v=>slice(v,id)),tol=/^(b|rk|lk|rp|lp)$/.test(id)?.03:.02,keep=new Set([0,n]),st=[[0,n]];while(st.length){const[a,b]=st.pop();let w=0,wi=-1;for(let i=a+1;i<b;i++){const k=(i-a)/(b-a);let e=0;for(let c8=0;c8<q[a].length;c8++)e=Math.max(e,Math.abs(q[a][c8]+(q[b][c8]-q[a][c8])*k-q[i][c8]));if(e>w){w=e;wi=i}}if(w>tol){keep.add(wi);st.push([a,wi],[wi,b])}}E9.tr[id]=[...keep].sort((a,b)=>a-b).map(t=>({t,v:q[t],e:'LINEAR'}))}
  if(!valid(E9))return say('ใส่ท่าจากไฟล์นี้ไม่ได้');load(E9,true);say('ใส่ท่าจากไฟล์แล้ว '+(n/20).toFixed(1)+' วินาที กด Ctrl+Z เพื่อกลับไปท่าเดิม')}
 /* ---------- making things bigger or smaller, and choosing the point a piece turns round ---------- */
-const szId=k=>k==='b'?'bs':k+'^',szOk=k=>isX(k)&&!HK.rope(k)&&!!TR[k+'^'],szKeys=()=>{let a=selAll().filter(szOk);if(a.length>1){const st=new Set(a);a=a.filter(k=>!underOf(k,st))}return a.length?a:sel&&sel!=='cm'&&!HK.rope(sel)?['b']:[]},pvKey=()=>sel==='b'&&isMob?'b':szOk(sel)&&!((S.lnk||{})[sel])?sel:'',pvAt=k=>k==='b'?PB?PB.clone():V(0,0,0):FJ.find(j=>j.id===k).o.clone();
+const szId=k=>k==='b'?'bs':k+'^',szOk=k=>isX(k)&&!HK.rope(k)&&!!TR[k+'^'],szKeys=()=>{let a=selAll().filter(szOk);if(a.length>1){const st=new Set(a);a=a.filter(k=>!underOf(k,st))}return a.length?a:sel&&sel!=='cm'&&!HK.rope(sel)?['b']:[]},pvKey=()=>sel==='b'&&isMob?'b':szOk(sel)&&!((S.lnk||{})[topBk(sel)])?sel:'',pvAt=k=>k==='b'?PB?PB.clone():V(0,0,0):FJ.find(j=>j.id===k).o.clone();
 const szF=(v,k)=>{const n=TR[szId(k)][1];return k==='b'?V(1+v[n],1+v[n],1+v[n]):V(1+v[n],1+v[n+1],1+v[n+2])};
 /* the matrix of the piece with its own turn, without its size */
 const ownM=(v,k)=>{if(k==='b')return tr(v[3],v[4],v[5]).multiply(eul(v[6],v[7],v[8]));const n=TR[k][1];return jointM(v,k).multiply(eul(v[n+3],v[n+4],v[n+5]))};
@@ -7690,7 +7694,7 @@ function setPv(k,o,n,ob){if(k==='b'){const A=(p,v)=>{const F=szF(v,'b'),E=eul(v[
 /* the file's own points, or the ones chosen here */
 HK.far=j=>{if(!isMob||!j.o||j.up>=0&&FJ[j.up].used)return false;if((S.pva||{})[j.id])return true;if(S.tr[j.id]||(S.pvt||{})[j.id])return false;const z=j.box.getSize(V(0,0,0));if(j.box.distanceToPoint(j.o)<Math.max(2,.25*Math.max(z.x,z.y,z.z)))return false;S.pva={...(S.pva||{}),[j.id]:1};return true};
 const allBox=()=>{const b=new T3.Box3();FJ.forEach(j=>{if(j.used&&!(j.up>=0&&FJ[j.up].used)&&!HK.rope(j.id))b.union(j.box)});return b};
-HK.pvts=()=>{if(isMob&&!S.tr.b&&!S.tr.bs&&!(S.pvt||{}).b){const b=allBox();if(!b.isEmpty()){const c=b.getCenter(V(0,0,0));if(Math.hypot(c.x,c.y)>2)S.pvt={...(S.pvt||{}),b:c.toArray().map(x=>Math.round(x*1e4)/1e4)}}}{const p=isMob&&(S.pvt||{}).b;PB=p?V(...p):null}let ch=false;for(const j of FJ){if(!j.o)continue;if(!j.o0)j.o0=j.o.clone();const p=(S.pvt||{})[j.id],n=p?V(...p):j.o0;if(n.distanceToSquared(j.o)>1e-12){j.o=n.clone();ch=true}}if(ch&&FG)FG.parts.forEach(q=>q.last='')};
+HK.pvts=()=>{HK.fixL();if(isMob&&!S.tr.b&&!S.tr.bs&&!(S.pvt||{}).b){const b=allBox();if(!b.isEmpty()){const c=b.getCenter(V(0,0,0));if(Math.hypot(c.x,c.y)>2)S.pvt={...(S.pvt||{}),b:c.toArray().map(x=>Math.round(x*1e4)/1e4)}}}{const p=isMob&&(S.pvt||{}).b;PB=p?V(...p):null}let ch=false;for(const j of FJ){if(!j.o)continue;if(!j.o0)j.o0=j.o.clone();const p=(S.pvt||{})[j.id],n=p?V(...p):j.o0;if(n.distanceToSquared(j.o)>1e-12){j.o=n.clone();ch=true}}if(ch&&FG)FG.parts.forEach(q=>q.last='')};
 /* cards */
 HK.szUI=()=>{const pv=tool==='piv',sz=tool==='size',c=$('szc'),p=$('pvc');c.hidden=!sz;p.hidden=!pv;if(sz){const k=szKeys(),F=k.length?szF(shown,k[0]):V(1,1,1);$('szn').textContent=!k.length?'':k[0]==='b'?isMob?me9()&&me9().name||'ทั้งตัว':'ทั้งตัว':k.length>1?k.length+' ชิ้น':(FJ.find(j=>j.id===k[0])||{}).name||'';$('szw').hidden=k[0]!=='b'||isMob;const one1=k[0]==='b';for(const[i,x]of[['szx','x'],['szy','y'],['szz','z']]){$(i).parentNode.hidden=one1;if(document.activeElement!==$(i))$(i).value=Math.round(F[x]*1000)/10}if(document.activeElement!==$('szu'))$('szu').value=Math.round(F.x*1000)/10}
  if(pv){const k=pvKey(),j=FJ.find(j=>j.id===k);$('pvb').hidden=!k;$('pvn').textContent=k==='b'?me9()&&me9().name||'':j?j.name:'';$('pvp').textContent=k?'ลากลูกศรหรือจุดกลางเพื่อย้ายจุดหมุน ท่าที่คีย์ไว้ไม่เปลี่ยน แต่ครั้งต่อไปจะหมุนและย่อขยายรอบจุดใหม่':HK.rope(sel)?'โซ่เลือกจุดหมุนไม่ได้':(S.lnk||{})[sel]?'ชิ้นนี้ยึดกับชิ้นอื่นอยู่ แยกออกก่อนถึงย้ายจุดหมุนได้':'คลิกชิ้นโมเดลหรือบล็อกก่อน จุดหมุนของแขนขาตัวละครเปลี่ยนไม่ได้ เพราะเกมกำหนดไว้'}};
@@ -7725,7 +7729,7 @@ async function joinAll(hush){const roots={};if(busy9)return roots;const ids=acts
  for(let i=n0+1;i<UL.length;i++)UL[i].j=true;HK.pvts();keepFig();refresh();save9();fit();draw();if(!hush&&done9)say('รวม '+done9+' ชิ้นเข้ากับไทม์ไลน์ของคนแล้ว กด Ctrl+Z เพื่อเอากลับ');return roots}
 $('joinb').onclick=()=>joinAll().catch(e=>{window.__err=e;busy9=false;quiet=false;say('รวมไม่ได้ ลองใหม่อีกครั้ง')});
 {const o=HK.szUI;HK.szUI=()=>{o();const n=acts.filter(canJoin).length;$('joinc').hidden=!n||!acts.some(a=>a.kind==='man')}}
-HK.actX={a:()=>acts,c:()=>cur,go:i=>goJ(i)};
+HK.actX={a:()=>acts,c:()=>cur,go:i=>goJ(i),pin:(k,v)=>pinM(k,v)};
 /* nobody has to press anything: a scene opens with its things joined, and a click on one that is still apart joins it first */
 HK.autoJoin=async()=>{try{if(acts.some(canJoin)&&acts.some(a=>a.kind==='man')){await joinAll(true);say('ของในฉากอยู่ไทม์ไลน์เดียวกับคนแล้ว คลิกขยับได้เลย')}}catch(e){window.__err=e;busy9=false;quiet=false}};
 const goJ=goAct;goAct=async(i,q)=>{if(!q){idle=false;const a=acts[i];if(a&&!busy9&&canJoin(a)&&acts.some(b=>b.kind==='man')){const R=await joinAll(true).catch(e=>{window.__err=e;busy9=false;quiet=false;return{}});if(R[a.id]){idle=false;pickSel(R[a.id]);return}i=acts.indexOf(a);if(i<0)return}}return goJ(i,q)};
